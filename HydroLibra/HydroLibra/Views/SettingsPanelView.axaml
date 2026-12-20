@@ -1,0 +1,185 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    xmlns:views="using:HydroLibra.Views"
+    xmlns:controls="using:HydroLibra.Controls"
+    x:Class="HydroLibra.Views.SettingsPanelView"
+    x:DataType="vm:SettingsPanelViewModel"
+>
+    <UserControl.Styles>
+        <Style Selector="TextBlock.settingLabel">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.statLabel">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.statValue">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="RootContent" RowDefinitions="Auto,*">
+        <views:PanelHeaderView />
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="16,0,16,14" Spacing="12">
+                <Border Classes="island">
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="sectionTitle" Text="平衡" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock Classes="settingLabel" Text="使用活度系数" />
+                            <controls:SegmentedHost Grid.Column="1">
+                                <StackPanel Orientation="Horizontal" Spacing="2">
+                                    <controls:SegmentButton
+                                        Classes="segment"
+                                        IsActive="{Binding IsIdeal}"
+                                        Command="{Binding SetIdealCommand}"
+                                        Content="理想"
+                                    />
+                                    <controls:SegmentButton
+                                        Classes="segment"
+                                        IsActive="{Binding IsDavies}"
+                                        Command="{Binding SetDaviesCommand}"
+                                        Content="Davies"
+                                    />
+                                </StackPanel>
+                            </controls:SegmentedHost>
+                        </Grid>
+                        <Grid ColumnDefinitions="128,96" ColumnSpacing="8">
+                            <TextBlock Classes="settingLabel" Text="Davies A（斜率项）" ToolTip.Tip="Debye–Hückel 斜率项" />
+                            <TextBox
+                                Grid.Column="1"
+                                Width="96"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding IsDaviesInputEnabled}"
+                                Classes.error="{Binding DaviesAHasError}"
+                                Text="{Binding DaviesAText, Mode=TwoWay}"
+                                KeyDown="OnInputKeyDown"
+                                LostFocus="OnInputLostFocus"
+                            />
+                        </Grid>
+                        <Grid ColumnDefinitions="128,96" ColumnSpacing="8">
+                            <TextBlock Classes="settingLabel" Text="Davies B（线性项）" ToolTip.Tip="线性项系数" />
+                            <TextBox
+                                Grid.Column="1"
+                                Width="96"
+                                HorizontalAlignment="Left"
+                                IsEnabled="{Binding IsDaviesInputEnabled}"
+                                Classes.error="{Binding DaviesBHasError}"
+                                Text="{Binding DaviesBText, Mode=TwoWay}"
+                                KeyDown="OnInputKeyDown"
+                                LostFocus="OnInputLostFocus"
+                            />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="island">
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="sectionTitle" Text="体积" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock Classes="settingLabel" Text="体积模型" />
+                            <controls:SegmentedHost Grid.Column="1">
+                                <StackPanel Orientation="Horizontal" Spacing="2">
+                                    <controls:SegmentButton
+                                        Classes="segment"
+                                        IsActive="{Binding IsWaterVolume}"
+                                        Command="{Binding SetWaterVolumeCommand}"
+                                        Content="水量决定体积"
+                                    />
+                                    <controls:SegmentButton
+                                        Classes="segment"
+                                        IsActive="{Binding IsAdditiveVolume}"
+                                        Command="{Binding SetAdditiveVolumeCommand}"
+                                        Content="理想体积加和"
+                                    />
+                                </StackPanel>
+                            </controls:SegmentedHost>
+                        </Grid>
+                        <Grid ColumnDefinitions="128,96,96" ColumnSpacing="8">
+                            <TextBlock Classes="settingLabel" Text="水的摩尔体积" />
+                            <TextBox
+                                Grid.Column="1"
+                                Width="96"
+                                HorizontalAlignment="Left"
+                                Classes.error="{Binding WaterMolarVolumeHasError}"
+                                Text="{Binding WaterMolarVolumeText, Mode=TwoWay}"
+                                KeyDown="OnInputKeyDown"
+                                LostFocus="OnInputLostFocus"
+                            />
+                            <ComboBox
+                                Grid.Column="2"
+                                Width="96"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding WaterMolarVolumeUnitOptions}"
+                                SelectedItem="{Binding SelectedWaterMolarVolumeUnit, Mode=TwoWay}"
+                                FontSize="12"
+                            />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="island">
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="sectionTitle" Text="目录与温度" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock Classes="settingLabel" Text="温度" />
+                            <TextBlock Grid.Column="1" Classes="statValue" Text="{Binding TemperatureText}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="18" RowDefinitions="Auto,Auto,Auto" RowSpacing="7">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Classes="statLabel" Text="物种" />
+                                <TextBlock Grid.Column="1" Classes="statValue" Text="{Binding SpeciesCountText}" />
+                            </Grid>
+                            <Grid Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Classes="statLabel" Text="水溶液物种" />
+                                <TextBlock Grid.Column="1" Classes="statValue" Text="{Binding AqueousSpeciesCountText}" />
+                            </Grid>
+                            <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Classes="statLabel" Text="固相" />
+                                <TextBlock Grid.Column="1" Classes="statValue" Text="{Binding SolidSpeciesCountText}" />
+                            </Grid>
+                            <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Classes="statLabel" Text="反应" />
+                                <TextBlock Grid.Column="1" Classes="statValue" Text="{Binding ReactionCountText}" />
+                            </Grid>
+                            <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Classes="statLabel" Text="阳离子" />
+                                <TextBlock Grid.Column="1" Classes="statValue" Text="{Binding CationCountText}" />
+                            </Grid>
+                            <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock Classes="statLabel" Text="阴离子" />
+                                <TextBlock Grid.Column="1" Classes="statValue" Text="{Binding AnionCountText}" />
+                            </Grid>
+                        </Grid>
+                        <Button Classes="secondary" HorizontalAlignment="Left" Command="{Binding ResetDefaultsCommand}" Content="恢复默认设置" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="island">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="sectionTitle" Text="关于" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <TextBlock Classes="settingLabel" Text="版本" />
+                            <TextBlock Grid.Column="1" Classes="mono" FontWeight="SemiBold" VerticalAlignment="Center" Text="HydroLibra V0.0" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <TextBlock Classes="settingLabel" Text="作者" />
+                            <TextBlock Grid.Column="1" FontWeight="SemiBold" VerticalAlignment="Center" Text="Hredleaf &amp; DeepSeek-V4.1-Flash-1214" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

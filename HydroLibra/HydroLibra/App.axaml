@@ -1,15 +1,35 @@
-﻿<Application xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="using:HydroLibra"
-             x:Class="HydroLibra.App"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
-
-    <Application.DataTemplates>
-        <local:ViewLocator />
-    </Application.DataTemplates>
-
+<Application
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    xmlns:views="using:HydroLibra.Views"
+    x:Class="HydroLibra.App"
+    RequestedThemeVariant="Light"
+>
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://HydroLibra/Styles/Theme.axaml" />
+                <ResourceInclude Source="avares://HydroLibra/Styles/Icons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
     <Application.Styles>
         <FluentTheme />
+        <StyleInclude Source="avares://HydroLibra/Styles/Controls.axaml" />
     </Application.Styles>
+    <Application.DataTemplates>
+        <DataTemplate DataType="vm:OperationPanelViewModel">
+            <views:OperationPanelView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:ConcentrationPanelViewModel">
+            <views:ConcentrationPanelView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:ChartViewModel">
+            <views:ChartPanelView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:SettingsPanelViewModel">
+            <views:SettingsPanelView />
+        </DataTemplate>
+    </Application.DataTemplates>
 </Application>

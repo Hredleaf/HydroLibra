@@ -1,0 +1,356 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    xmlns:views="using:HydroLibra.Views"
+    x:Class="HydroLibra.Views.MainPanelView"
+    x:DataType="vm:MainWindowViewModel"
+>
+    <UserControl.Styles>
+        <Style Selector="TextBlock.metricLabel">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.metricValue">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.inlineStatus">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Foreground" Duration="0:0:0.14" Easing="LinearEasing" />
+                </Transitions>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16,14,16,14" Spacing="12">
+            <TextBlock Text="HydroLibra" FontSize="24" FontWeight="SemiBold" Margin="4,0,0,0" />
+
+            <Border Classes="island" Padding="16">
+                <Grid x:Name="EntryHost">
+                    <StackPanel Spacing="6">
+                        <Button
+                            x:Name="OperationEntry"
+                            Classes="entry"
+                            Classes.active="{Binding IsOperationActive}"
+                            Command="{Binding OpenOperationCommand}"
+                            ToolTip.Tip="打开操作面板 (Ctrl+1)"
+                        >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Path
+                                    Width="19"
+                                    Height="19"
+                                    Data="{StaticResource IconOperation}"
+                                    Stroke="{DynamicResource AccentInkBrush}"
+                                    StrokeThickness="1.7"
+                                    StrokeLineCap="Round"
+                                    StrokeJoin="Round"
+                                    Stretch="Uniform"
+                                    VerticalAlignment="Center"
+                                />
+                                <TextBlock Classes="entryTitle" Text="操作" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            x:Name="ConcentrationEntry"
+                            Classes="entry"
+                            Classes.active="{Binding IsConcentrationActive}"
+                            Command="{Binding OpenConcentrationCommand}"
+                            ToolTip.Tip="打开浓度面板 (Ctrl+2)"
+                        >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Path
+                                    Width="19"
+                                    Height="19"
+                                    Data="{StaticResource IconConcentration}"
+                                    Stroke="{DynamicResource AccentInkBrush}"
+                                    StrokeThickness="1.7"
+                                    StrokeLineCap="Round"
+                                    Stretch="Uniform"
+                                    VerticalAlignment="Center"
+                                />
+                                <TextBlock Classes="entryTitle" Text="浓度" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            x:Name="ChartEntry"
+                            Classes="entry"
+                            Classes.active="{Binding IsChartActive}"
+                            Command="{Binding OpenChartCommand}"
+                            ToolTip.Tip="打开图像面板 (Ctrl+3)"
+                        >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Path
+                                    Width="19"
+                                    Height="19"
+                                    Data="{StaticResource IconChart}"
+                                    Stroke="{DynamicResource AccentInkBrush}"
+                                    StrokeThickness="1.7"
+                                    StrokeLineCap="Round"
+                                    StrokeJoin="Round"
+                                    Stretch="Uniform"
+                                    VerticalAlignment="Center"
+                                />
+                                <TextBlock Classes="entryTitle" Text="图像" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            x:Name="SettingsEntry"
+                            Classes="entry"
+                            Classes.active="{Binding IsSettingsActive}"
+                            Command="{Binding OpenSettingsCommand}"
+                            ToolTip.Tip="打开设置面板 (Ctrl+4)"
+                        >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Path
+                                    Width="19"
+                                    Height="19"
+                                    Data="{StaticResource IconSettings}"
+                                    Stroke="{DynamicResource AccentInkBrush}"
+                                    StrokeThickness="1.8"
+                                    StrokeLineCap="Round"
+                                    StrokeJoin="Round"
+                                    Stretch="Uniform"
+                                    VerticalAlignment="Center"
+                                />
+                                <TextBlock Classes="entryTitle" Text="设置" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <Border
+                        x:Name="EntryIndicator"
+                        Width="3"
+                        Height="26"
+                        Margin="6,0,0,0"
+                        CornerRadius="2"
+                        Background="{DynamicResource AccentBrush}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        IsHitTestVisible="False"
+                        IsVisible="False"
+                    />
+                </Grid>
+            </Border>
+
+            <Border Classes="island" Padding="16">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <TextBlock Classes="sectionTitle" Text="溶液" VerticalAlignment="Center" />
+                            <TextBlock FontSize="12" Classes="muted" Text="{Binding SolutionCountText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="1">
+                            <Button Classes="ghost small" Command="{Binding NewSolutionCommand}" ToolTip.Tip="新建溶液 (Ctrl+N)">
+                                <StackPanel Orientation="Horizontal" Spacing="3">
+                                    <Path
+                                        Width="10"
+                                        Height="10"
+                                        Data="{StaticResource IconPlus10}"
+                                        Stroke="{DynamicResource InkMutedBrush}"
+                                        StrokeThickness="1.7"
+                                        StrokeLineCap="Round"
+                                        Stretch="None"
+                                        VerticalAlignment="Center"
+                                    />
+                                    <TextBlock Text="新建" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Classes="ghost icon" Command="{Binding RenameSolutionCommand}" ToolTip.Tip="重命名 (F2)">
+                                <Path
+                                    Width="14"
+                                    Height="14"
+                                    Data="{StaticResource IconRename}"
+                                    Stroke="{DynamicResource InkMutedBrush}"
+                                    StrokeThickness="1.6"
+                                    StrokeLineCap="Round"
+                                    StrokeJoin="Round"
+                                />
+                            </Button>
+                            <Button Classes="ghost icon" Command="{Binding CopySolutionCommand}" ToolTip.Tip="复制当前溶液">
+                                <Path
+                                    Width="14"
+                                    Height="14"
+                                    Data="{StaticResource IconCopy}"
+                                    Stroke="{DynamicResource InkMutedBrush}"
+                                    StrokeThickness="1.6"
+                                    StrokeLineCap="Round"
+                                    StrokeJoin="Round"
+                                />
+                            </Button>
+                            <Button
+                                Classes="ghost icon danger"
+                                IsEnabled="{Binding CanDeleteSolution}"
+                                Click="OnDeleteButtonClick"
+                                ToolTip.Tip="{Binding DeleteSolutionToolTip}"
+                            >
+                                <Path
+                                    Width="14"
+                                    Height="14"
+                                    Data="{StaticResource IconDelete}"
+                                    Stroke="{DynamicResource DangerBrush}"
+                                    StrokeThickness="1.6"
+                                    StrokeLineCap="Round"
+                                    StrokeJoin="Round"
+                                />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding Solutions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SolutionItemViewModel">
+                                <Border
+                                    Classes="solutionRow"
+                                    Classes.selected="{Binding IsSelected}"
+                                    Padding="8,7"
+                                    PointerPressed="OnSolutionRowPointerPressed"
+                                    DoubleTapped="OnSolutionDoubleTapped"
+                                >
+                                    <Border.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="重命名" Click="OnRenameMenuItemClick" />
+                                            <MenuItem Header="复制" Click="OnCopyMenuItemClick" />
+                                            <MenuItem Header="重置为纯水" Click="OnResetMenuItemClick" />
+                                            <MenuItem Header="删除" Click="OnDeleteMenuItemClick" />
+                                        </ContextMenu>
+                                    </Border.ContextMenu>
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                        <Border Width="3" CornerRadius="2" Background="{DynamicResource AccentBrush}" IsVisible="{Binding IsSelected}" />
+                                        <StackPanel Grid.Column="1" Spacing="2">
+                                            <TextBlock
+                                                Text="{Binding DisplayName}"
+                                                FontSize="13.5"
+                                                FontWeight="SemiBold"
+                                                IsVisible="{Binding !IsEditingName}"
+                                                TextTrimming="CharacterEllipsis"
+                                            />
+                                            <TextBox
+                                                Text="{Binding EditName, Mode=TwoWay}"
+                                                IsVisible="{Binding IsEditingName}"
+                                                KeyDown="OnRenameKeyDown"
+                                                LostFocus="OnRenameLostFocus"
+                                                FontSize="13"
+                                            />
+                                            <TextBlock
+                                                Text="{Binding Subtitle}"
+                                                FontSize="12"
+                                                Classes="muted"
+                                                Classes.danger="{Binding IsNotConverged}"
+                                                TextTrimming="CharacterEllipsis"
+                                            />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="island" Padding="16">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="12">
+                        <StackPanel Spacing="4">
+                            <views:BeakerView
+                                Width="96"
+                                Height="120"
+                                VolumeLiters="{Binding ActiveSolution.VolumeLiters}"
+                                SolutionColor="{Binding ActiveSolution.SolutionColor}"
+                                PrecipitateLayers="{Binding ActiveSolution.PrecipitateLayers}"
+                                DosePulse="{Binding ActiveSolution.DosePulse}"
+                            />
+                            <TextBlock
+                                Text="{Binding ActiveSolution.VolumeText}"
+                                Classes="mono"
+                                FontSize="12"
+                                HorizontalAlignment="Center"
+                            />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBlock
+                                    Text="{Binding ActiveSolution.DisplayName}"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    TextTrimming="CharacterEllipsis"
+                                    VerticalAlignment="Center"
+                                />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    Classes="inlineStatus"
+                                    Classes.accent="{Binding ActiveSolution.IsReady}"
+                                    Classes.danger="{Binding ActiveSolution.IsNotConverged}"
+                                    Text="{Binding ActiveSolution.StatusText}"
+                                />
+                            </Grid>
+                            <StackPanel Spacing="5">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Classes="metricLabel" Text="体积 (L)" />
+                                    <TextBlock Grid.Column="1" Classes="metricValue" Text="{Binding ActiveSolution.VolumeValueText}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Classes="metricLabel" Text="离子强度 (mol·L⁻¹)" />
+                                    <TextBlock Grid.Column="1" Classes="metricValue" Text="{Binding ActiveSolution.IonicStrengthValueText}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Classes="metricLabel" Text="溶解粒子 (种)" />
+                                    <TextBlock Grid.Column="1" Classes="metricValue" Text="{Binding ActiveSolution.DissolvedParticlesValueText}" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Classes="metricLabel" Text="沉淀 (种)" />
+                                    <TextBlock Grid.Column="1" Classes="metricValue" Text="{Binding ActiveSolution.PrecipitateValueText}" />
+                                </Grid>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button Classes="ghost icon" Command="{Binding UndoCommand}" IsEnabled="{Binding ActiveSolution.CanUndo}" ToolTip.Tip="撤销 (Ctrl+Z)">
+                            <Path
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconUndo}"
+                                Stroke="{DynamicResource InkMutedBrush}"
+                                StrokeThickness="1.7"
+                                StrokeLineCap="Round"
+                                StrokeJoin="Round"
+                            />
+                        </Button>
+                        <Button Classes="ghost icon" Command="{Binding RedoCommand}" IsEnabled="{Binding ActiveSolution.CanRedo}" ToolTip.Tip="重做 (Ctrl+Y)">
+                            <Path
+                                Width="16"
+                                Height="16"
+                                Data="{StaticResource IconRedo}"
+                                Stroke="{DynamicResource InkMutedBrush}"
+                                StrokeThickness="1.7"
+                                StrokeLineCap="Round"
+                                StrokeJoin="Round"
+                            />
+                        </Button>
+                        <Button Classes="secondary small" Command="{Binding ResetSolutionCommand}" Content="重置为纯水" ToolTip.Tip="重置为 1 L 纯水 (保留时间线)" />
+                    </StackPanel>
+                    <Border
+                        Background="{DynamicResource DangerSoftBrush}"
+                        BorderBrush="{DynamicResource DangerLineBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8,6"
+                        IsVisible="{Binding ActiveSolution.IsNotConverged}"
+                    >
+                        <TextBlock Classes="hint danger" Text="平衡求解未收敛" TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

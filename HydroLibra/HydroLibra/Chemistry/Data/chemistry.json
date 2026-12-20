@@ -1,0 +1,2333 @@
+{
+    "schemaVersion": 1,
+    "temperatureKelvin": 298.15,
+    "elements": [
+        {
+            "symbol": "H",
+            "atomicMass": 1.008
+        },
+        {
+            "symbol": "C",
+            "atomicMass": 12.011
+        },
+        {
+            "symbol": "N",
+            "atomicMass": 14.007
+        },
+        {
+            "symbol": "O",
+            "atomicMass": 15.999
+        },
+        {
+            "symbol": "F",
+            "atomicMass": 18.998
+        },
+        {
+            "symbol": "Na",
+            "atomicMass": 22.99
+        },
+        {
+            "symbol": "Mg",
+            "atomicMass": 24.305
+        },
+        {
+            "symbol": "Al",
+            "atomicMass": 26.982
+        },
+        {
+            "symbol": "P",
+            "atomicMass": 30.974
+        },
+        {
+            "symbol": "S",
+            "atomicMass": 32.06
+        },
+        {
+            "symbol": "Cl",
+            "atomicMass": 35.45
+        },
+        {
+            "symbol": "K",
+            "atomicMass": 39.098
+        },
+        {
+            "symbol": "Ca",
+            "atomicMass": 40.078
+        },
+        {
+            "symbol": "Cr",
+            "atomicMass": 51.996
+        },
+        {
+            "symbol": "Mn",
+            "atomicMass": 54.938
+        },
+        {
+            "symbol": "Fe",
+            "atomicMass": 55.845
+        },
+        {
+            "symbol": "Cu",
+            "atomicMass": 63.546
+        },
+        {
+            "symbol": "Zn",
+            "atomicMass": 65.38
+        },
+        {
+            "symbol": "Br",
+            "atomicMass": 79.904
+        },
+        {
+            "symbol": "Ag",
+            "atomicMass": 107.868
+        },
+        {
+            "symbol": "I",
+            "atomicMass": 126.904
+        },
+        {
+            "symbol": "Ba",
+            "atomicMass": 137.327
+        }
+    ],
+    "components": [
+        "na",
+        "k",
+        "n",
+        "mg",
+        "ca",
+        "ba",
+        "al",
+        "fe2",
+        "fe3",
+        "cu",
+        "zn",
+        "ag",
+        "mn",
+        "c",
+        "ac",
+        "p",
+        "s6",
+        "s4",
+        "s2",
+        "f",
+        "cl",
+        "br",
+        "i",
+        "no3",
+        "clo",
+        "clo4",
+        "mno4",
+        "cr2o7"
+    ],
+    "species": [
+        {
+            "id": "h2o",
+            "formula": "H2O",
+            "name": "水",
+            "phase": "solvent",
+            "charge": 0,
+            "elements": {
+                "H": 2,
+                "O": 1
+            },
+            "components": {},
+            "apparentMolarVolume": 0.018015,
+            "molarMass": 18.015
+        },
+        {
+            "id": "h",
+            "formula": "H",
+            "name": "氢离子",
+            "phase": "aqueous",
+            "charge": 1,
+            "elements": {
+                "H": 1
+            },
+            "components": {},
+            "apparentMolarVolume": 0.0,
+            "molarMass": 1.008
+        },
+        {
+            "id": "oh",
+            "formula": "OH",
+            "name": "氢氧根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "O": 1,
+                "H": 1
+            },
+            "components": {},
+            "apparentMolarVolume": -0.004,
+            "molarMass": 17.007
+        },
+        {
+            "id": "na",
+            "formula": "Na",
+            "name": "钠离子",
+            "phase": "aqueous",
+            "charge": 1,
+            "elements": {
+                "Na": 1
+            },
+            "components": {
+                "na": 1
+            },
+            "apparentMolarVolume": -0.0012,
+            "molarMass": 22.99
+        },
+        {
+            "id": "k",
+            "formula": "K",
+            "name": "钾离子",
+            "phase": "aqueous",
+            "charge": 1,
+            "elements": {
+                "K": 1
+            },
+            "components": {
+                "k": 1
+            },
+            "apparentMolarVolume": 0.009,
+            "molarMass": 39.098
+        },
+        {
+            "id": "nh4",
+            "formula": "NH4",
+            "name": "铵根离子",
+            "phase": "aqueous",
+            "charge": 1,
+            "elements": {
+                "N": 1,
+                "H": 4
+            },
+            "components": {
+                "n": 1
+            },
+            "apparentMolarVolume": 0.0177,
+            "molarMass": 18.039
+        },
+        {
+            "id": "mg",
+            "formula": "Mg",
+            "name": "镁离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Mg": 1
+            },
+            "components": {
+                "mg": 1
+            },
+            "apparentMolarVolume": -0.021,
+            "molarMass": 24.305
+        },
+        {
+            "id": "ca",
+            "formula": "Ca",
+            "name": "钙离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Ca": 1
+            },
+            "components": {
+                "ca": 1
+            },
+            "apparentMolarVolume": -0.0184,
+            "molarMass": 40.078
+        },
+        {
+            "id": "ba",
+            "formula": "Ba",
+            "name": "钡离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Ba": 1
+            },
+            "components": {
+                "ba": 1
+            },
+            "apparentMolarVolume": 0.014,
+            "molarMass": 137.327
+        },
+        {
+            "id": "al",
+            "formula": "Al",
+            "name": "铝离子",
+            "phase": "aqueous",
+            "charge": 3,
+            "elements": {
+                "Al": 1
+            },
+            "components": {
+                "al": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 26.982
+        },
+        {
+            "id": "fe2",
+            "formula": "Fe",
+            "name": "亚铁离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Fe": 1
+            },
+            "components": {
+                "fe2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 55.845
+        },
+        {
+            "id": "fe3",
+            "formula": "Fe",
+            "name": "铁离子",
+            "phase": "aqueous",
+            "charge": 3,
+            "elements": {
+                "Fe": 1
+            },
+            "components": {
+                "fe3": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 55.845
+        },
+        {
+            "id": "cu",
+            "formula": "Cu",
+            "name": "铜离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Cu": 1
+            },
+            "components": {
+                "cu": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 63.546
+        },
+        {
+            "id": "zn",
+            "formula": "Zn",
+            "name": "锌离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Zn": 1
+            },
+            "components": {
+                "zn": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 65.38
+        },
+        {
+            "id": "ag",
+            "formula": "Ag",
+            "name": "银离子",
+            "phase": "aqueous",
+            "charge": 1,
+            "elements": {
+                "Ag": 1
+            },
+            "components": {
+                "ag": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 107.868
+        },
+        {
+            "id": "mn",
+            "formula": "Mn",
+            "name": "锰离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Mn": 1
+            },
+            "components": {
+                "mn": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 54.938
+        },
+        {
+            "id": "f",
+            "formula": "F",
+            "name": "氟离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "F": 1
+            },
+            "components": {
+                "f": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 18.998
+        },
+        {
+            "id": "cl",
+            "formula": "Cl",
+            "name": "氯离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "Cl": 1
+            },
+            "components": {
+                "cl": 1
+            },
+            "apparentMolarVolume": 0.0178,
+            "molarMass": 35.45
+        },
+        {
+            "id": "br",
+            "formula": "Br",
+            "name": "溴离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "Br": 1
+            },
+            "components": {
+                "br": 1
+            },
+            "apparentMolarVolume": 0.023,
+            "molarMass": 79.904
+        },
+        {
+            "id": "i",
+            "formula": "I",
+            "name": "碘离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "I": 1
+            },
+            "components": {
+                "i": 1
+            },
+            "apparentMolarVolume": 0.034,
+            "molarMass": 126.904
+        },
+        {
+            "id": "no3",
+            "formula": "NO3",
+            "name": "硝酸根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "N": 1,
+                "O": 3
+            },
+            "components": {
+                "no3": 1
+            },
+            "apparentMolarVolume": 0.028,
+            "molarMass": 62.004
+        },
+        {
+            "id": "clo",
+            "formula": "ClO",
+            "name": "次氯酸根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "Cl": 1,
+                "O": 1
+            },
+            "components": {
+                "clo": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 51.449
+        },
+        {
+            "id": "clo4",
+            "formula": "ClO4",
+            "name": "高氯酸根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "Cl": 1,
+                "O": 4
+            },
+            "components": {
+                "clo4": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 99.446
+        },
+        {
+            "id": "mno4",
+            "formula": "MnO4",
+            "name": "高锰酸根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "Mn": 1,
+                "O": 4
+            },
+            "components": {
+                "mno4": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 118.934
+        },
+        {
+            "id": "cr2o7",
+            "formula": "Cr2O7",
+            "name": "重铬酸根离子",
+            "phase": "aqueous",
+            "charge": -2,
+            "elements": {
+                "Cr": 2,
+                "O": 7
+            },
+            "components": {
+                "cr2o7": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 215.985
+        },
+        {
+            "id": "hco3",
+            "formula": "HCO3",
+            "name": "碳酸氢根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "H": 1,
+                "C": 1,
+                "O": 3
+            },
+            "components": {
+                "c": 1
+            },
+            "apparentMolarVolume": 0.0248,
+            "molarMass": 61.016
+        },
+        {
+            "id": "co3",
+            "formula": "CO3",
+            "name": "碳酸根离子",
+            "phase": "aqueous",
+            "charge": -2,
+            "elements": {
+                "C": 1,
+                "O": 3
+            },
+            "components": {
+                "c": 1
+            },
+            "apparentMolarVolume": -0.0015,
+            "molarMass": 60.008
+        },
+        {
+            "id": "h2co3",
+            "formula": "H2CO3",
+            "name": "碳酸",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "H": 2,
+                "C": 1,
+                "O": 3
+            },
+            "components": {
+                "c": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 62.024
+        },
+        {
+            "id": "ch3coo",
+            "formula": "CH3COO",
+            "name": "醋酸根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "C": 2,
+                "H": 3,
+                "O": 2
+            },
+            "components": {
+                "ac": 1
+            },
+            "apparentMolarVolume": 0.04,
+            "molarMass": 59.044
+        },
+        {
+            "id": "ch3cooh",
+            "formula": "CH3COOH",
+            "name": "醋酸",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "C": 2,
+                "H": 4,
+                "O": 2
+            },
+            "components": {
+                "ac": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 60.052
+        },
+        {
+            "id": "hso4",
+            "formula": "HSO4",
+            "name": "硫酸氢根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "H": 1,
+                "S": 1,
+                "O": 4
+            },
+            "components": {
+                "s6": 1
+            },
+            "apparentMolarVolume": 0.024,
+            "molarMass": 97.064
+        },
+        {
+            "id": "so4",
+            "formula": "SO4",
+            "name": "硫酸根离子",
+            "phase": "aqueous",
+            "charge": -2,
+            "elements": {
+                "S": 1,
+                "O": 4
+            },
+            "components": {
+                "s6": 1
+            },
+            "apparentMolarVolume": 0.014,
+            "molarMass": 96.056
+        },
+        {
+            "id": "h3po4",
+            "formula": "H3PO4",
+            "name": "磷酸",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "H": 3,
+                "P": 1,
+                "O": 4
+            },
+            "components": {
+                "p": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 97.994
+        },
+        {
+            "id": "h2po4",
+            "formula": "H2PO4",
+            "name": "磷酸二氢根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "H": 2,
+                "P": 1,
+                "O": 4
+            },
+            "components": {
+                "p": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 96.986
+        },
+        {
+            "id": "hpo4",
+            "formula": "HPO4",
+            "name": "磷酸氢根离子",
+            "phase": "aqueous",
+            "charge": -2,
+            "elements": {
+                "H": 1,
+                "P": 1,
+                "O": 4
+            },
+            "components": {
+                "p": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 95.978
+        },
+        {
+            "id": "po4",
+            "formula": "PO4",
+            "name": "磷酸根离子",
+            "phase": "aqueous",
+            "charge": -3,
+            "elements": {
+                "P": 1,
+                "O": 4
+            },
+            "components": {
+                "p": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 94.97
+        },
+        {
+            "id": "h2s",
+            "formula": "H2S",
+            "name": "硫化氢",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "H": 2,
+                "S": 1
+            },
+            "components": {
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 34.076
+        },
+        {
+            "id": "hs",
+            "formula": "HS",
+            "name": "硫氢根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "H": 1,
+                "S": 1
+            },
+            "components": {
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 33.068
+        },
+        {
+            "id": "s",
+            "formula": "S",
+            "name": "硫离子",
+            "phase": "aqueous",
+            "charge": -2,
+            "elements": {
+                "S": 1
+            },
+            "components": {
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 32.06
+        },
+        {
+            "id": "h2so3",
+            "formula": "H2SO3",
+            "name": "亚硫酸",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "H": 2,
+                "S": 1,
+                "O": 3
+            },
+            "components": {
+                "s4": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 82.073
+        },
+        {
+            "id": "hso3",
+            "formula": "HSO3",
+            "name": "亚硫酸氢根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "H": 1,
+                "S": 1,
+                "O": 3
+            },
+            "components": {
+                "s4": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 81.065
+        },
+        {
+            "id": "so3",
+            "formula": "SO3",
+            "name": "亚硫酸根离子",
+            "phase": "aqueous",
+            "charge": -2,
+            "elements": {
+                "S": 1,
+                "O": 3
+            },
+            "components": {
+                "s4": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 80.057
+        },
+        {
+            "id": "hf",
+            "formula": "HF",
+            "name": "氢氟酸",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "H": 1,
+                "F": 1
+            },
+            "components": {
+                "f": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 20.006
+        },
+        {
+            "id": "nh3",
+            "formula": "NH3",
+            "name": "氨",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "N": 1,
+                "H": 3
+            },
+            "components": {
+                "n": 1
+            },
+            "apparentMolarVolume": 0.025,
+            "molarMass": 17.031
+        },
+        {
+            "id": "hclo",
+            "formula": "HClO",
+            "name": "次氯酸",
+            "phase": "aqueous",
+            "charge": 0,
+            "elements": {
+                "H": 1,
+                "Cl": 1,
+                "O": 1
+            },
+            "components": {
+                "clo": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 52.457
+        },
+        {
+            "id": "aloh4",
+            "formula": "Al(OH)4",
+            "name": "四羟基合铝酸根离子",
+            "phase": "aqueous",
+            "charge": -1,
+            "elements": {
+                "Al": 1,
+                "O": 4,
+                "H": 4
+            },
+            "components": {
+                "al": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 95.01
+        },
+        {
+            "id": "znoh4",
+            "formula": "Zn(OH)4",
+            "name": "四羟基合锌酸根离子",
+            "phase": "aqueous",
+            "charge": -2,
+            "elements": {
+                "Zn": 1,
+                "O": 4,
+                "H": 4
+            },
+            "components": {
+                "zn": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 133.408
+        },
+        {
+            "id": "cunh34",
+            "formula": "Cu(NH3)4",
+            "name": "四氨合铜(II)离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Cu": 1,
+                "N": 4,
+                "H": 12
+            },
+            "components": {
+                "cu": 1,
+                "n": 4
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 131.67
+        },
+        {
+            "id": "agnh32",
+            "formula": "Ag(NH3)2",
+            "name": "二氨合银离子",
+            "phase": "aqueous",
+            "charge": 1,
+            "elements": {
+                "Ag": 1,
+                "N": 2,
+                "H": 6
+            },
+            "components": {
+                "ag": 1,
+                "n": 2
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 141.93
+        },
+        {
+            "id": "znnh34",
+            "formula": "Zn(NH3)4",
+            "name": "四氨合锌(II)离子",
+            "phase": "aqueous",
+            "charge": 2,
+            "elements": {
+                "Zn": 1,
+                "N": 4,
+                "H": 12
+            },
+            "components": {
+                "zn": 1,
+                "n": 4
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 133.504
+        },
+        {
+            "id": "aloh3s",
+            "formula": "Al(OH)3",
+            "name": "氢氧化铝",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Al": 1,
+                "O": 3,
+                "H": 3
+            },
+            "components": {
+                "al": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 78.003
+        },
+        {
+            "id": "feoh3s",
+            "formula": "Fe(OH)3",
+            "name": "氢氧化铁",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Fe": 1,
+                "O": 3,
+                "H": 3
+            },
+            "components": {
+                "fe3": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 106.866
+        },
+        {
+            "id": "feoh2s",
+            "formula": "Fe(OH)2",
+            "name": "氢氧化亚铁",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Fe": 1,
+                "O": 2,
+                "H": 2
+            },
+            "components": {
+                "fe2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 89.859
+        },
+        {
+            "id": "cuoh2s",
+            "formula": "Cu(OH)2",
+            "name": "氢氧化铜",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Cu": 1,
+                "O": 2,
+                "H": 2
+            },
+            "components": {
+                "cu": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 97.56
+        },
+        {
+            "id": "znoh2s",
+            "formula": "Zn(OH)2",
+            "name": "氢氧化锌",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Zn": 1,
+                "O": 2,
+                "H": 2
+            },
+            "components": {
+                "zn": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 99.394
+        },
+        {
+            "id": "mgoh2s",
+            "formula": "Mg(OH)2",
+            "name": "氢氧化镁",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Mg": 1,
+                "O": 2,
+                "H": 2
+            },
+            "components": {
+                "mg": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 58.319
+        },
+        {
+            "id": "caoh2s",
+            "formula": "Ca(OH)2",
+            "name": "氢氧化钙",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ca": 1,
+                "O": 2,
+                "H": 2
+            },
+            "components": {
+                "ca": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 74.092
+        },
+        {
+            "id": "mnoh2s",
+            "formula": "Mn(OH)2",
+            "name": "氢氧化锰",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Mn": 1,
+                "O": 2,
+                "H": 2
+            },
+            "components": {
+                "mn": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 88.952
+        },
+        {
+            "id": "caco3s",
+            "formula": "CaCO3",
+            "name": "碳酸钙",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ca": 1,
+                "C": 1,
+                "O": 3
+            },
+            "components": {
+                "ca": 1,
+                "c": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 100.086
+        },
+        {
+            "id": "baco3s",
+            "formula": "BaCO3",
+            "name": "碳酸钡",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ba": 1,
+                "C": 1,
+                "O": 3
+            },
+            "components": {
+                "ba": 1,
+                "c": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 197.335
+        },
+        {
+            "id": "mgco3s",
+            "formula": "MgCO3",
+            "name": "碳酸镁",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Mg": 1,
+                "C": 1,
+                "O": 3
+            },
+            "components": {
+                "mg": 1,
+                "c": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 84.313
+        },
+        {
+            "id": "ag2co3s",
+            "formula": "Ag2CO3",
+            "name": "碳酸银",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ag": 2,
+                "C": 1,
+                "O": 3
+            },
+            "components": {
+                "ag": 2,
+                "c": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 275.744
+        },
+        {
+            "id": "caso4s",
+            "formula": "CaSO4",
+            "name": "硫酸钙",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ca": 1,
+                "S": 1,
+                "O": 4
+            },
+            "components": {
+                "ca": 1,
+                "s6": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 136.134
+        },
+        {
+            "id": "baso4s",
+            "formula": "BaSO4",
+            "name": "硫酸钡",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ba": 1,
+                "S": 1,
+                "O": 4
+            },
+            "components": {
+                "ba": 1,
+                "s6": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 233.383
+        },
+        {
+            "id": "ag2so4s",
+            "formula": "Ag2SO4",
+            "name": "硫酸银",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ag": 2,
+                "S": 1,
+                "O": 4
+            },
+            "components": {
+                "ag": 2,
+                "s6": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 311.792
+        },
+        {
+            "id": "agcl",
+            "formula": "AgCl",
+            "name": "氯化银",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ag": 1,
+                "Cl": 1
+            },
+            "components": {
+                "ag": 1,
+                "cl": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 143.318
+        },
+        {
+            "id": "agbr",
+            "formula": "AgBr",
+            "name": "溴化银",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ag": 1,
+                "Br": 1
+            },
+            "components": {
+                "ag": 1,
+                "br": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 187.772
+        },
+        {
+            "id": "agi",
+            "formula": "AgI",
+            "name": "碘化银",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ag": 1,
+                "I": 1
+            },
+            "components": {
+                "ag": 1,
+                "i": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 234.772
+        },
+        {
+            "id": "caso3s",
+            "formula": "CaSO3",
+            "name": "亚硫酸钙",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ca": 1,
+                "S": 1,
+                "O": 3
+            },
+            "components": {
+                "ca": 1,
+                "s4": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 120.135
+        },
+        {
+            "id": "baso3s",
+            "formula": "BaSO3",
+            "name": "亚硫酸钡",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ba": 1,
+                "S": 1,
+                "O": 3
+            },
+            "components": {
+                "ba": 1,
+                "s4": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 217.384
+        },
+        {
+            "id": "cus",
+            "formula": "CuS",
+            "name": "硫化铜",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Cu": 1,
+                "S": 1
+            },
+            "components": {
+                "cu": 1,
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 95.606
+        },
+        {
+            "id": "zns",
+            "formula": "ZnS",
+            "name": "硫化锌",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Zn": 1,
+                "S": 1
+            },
+            "components": {
+                "zn": 1,
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 97.44
+        },
+        {
+            "id": "fes",
+            "formula": "FeS",
+            "name": "硫化亚铁",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Fe": 1,
+                "S": 1
+            },
+            "components": {
+                "fe2": 1,
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 87.905
+        },
+        {
+            "id": "ag2s",
+            "formula": "Ag2S",
+            "name": "硫化银",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ag": 2,
+                "S": 1
+            },
+            "components": {
+                "ag": 2,
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 247.796
+        },
+        {
+            "id": "mns",
+            "formula": "MnS",
+            "name": "硫化锰",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Mn": 1,
+                "S": 1
+            },
+            "components": {
+                "mn": 1,
+                "s2": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 86.998
+        },
+        {
+            "id": "ag3po4",
+            "formula": "Ag3PO4",
+            "name": "磷酸银",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ag": 3,
+                "P": 1,
+                "O": 4
+            },
+            "components": {
+                "ag": 3,
+                "p": 1
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 418.574
+        },
+        {
+            "id": "ca3po42",
+            "formula": "Ca3(PO4)2",
+            "name": "磷酸钙",
+            "phase": "solid",
+            "charge": 0,
+            "elements": {
+                "Ca": 3,
+                "P": 2,
+                "O": 8
+            },
+            "components": {
+                "ca": 3,
+                "p": 2
+            },
+            "apparentMolarVolume": 0.0,
+            "molarMass": 310.174
+        }
+    ],
+    "reactions": [
+        {
+            "id": "water-autoionization",
+            "logK": -14.0,
+            "reactants": [
+                {
+                    "species": "h2o",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "carbonic-ka1",
+            "logK": -6.35,
+            "reactants": [
+                {
+                    "species": "h2co3",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "hco3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "carbonic-ka2",
+            "logK": -10.33,
+            "reactants": [
+                {
+                    "species": "hco3",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "co3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "acetic-ka",
+            "logK": -4.76,
+            "reactants": [
+                {
+                    "species": "ch3cooh",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "ch3coo",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "bisulfate-ka2",
+            "logK": -1.99,
+            "reactants": [
+                {
+                    "species": "hso4",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "so4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "phosphoric-ka1",
+            "logK": -2.15,
+            "reactants": [
+                {
+                    "species": "h3po4",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "h2po4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "phosphoric-ka2",
+            "logK": -7.2,
+            "reactants": [
+                {
+                    "species": "h2po4",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "hpo4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "phosphoric-ka3",
+            "logK": -12.35,
+            "reactants": [
+                {
+                    "species": "hpo4",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "po4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "hydrogen-sulfide-ka1",
+            "logK": -7.02,
+            "reactants": [
+                {
+                    "species": "h2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "hs",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "hydrogen-sulfide-ka2",
+            "logK": -13.9,
+            "reactants": [
+                {
+                    "species": "hs",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "s",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "sulfurous-ka1",
+            "logK": -1.81,
+            "reactants": [
+                {
+                    "species": "h2so3",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "hso3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "sulfurous-ka2",
+            "logK": -7.2,
+            "reactants": [
+                {
+                    "species": "hso3",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "so3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "hydrofluoric-ka",
+            "logK": -3.17,
+            "reactants": [
+                {
+                    "species": "hf",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "f",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "ammonium-ka",
+            "logK": -9.25,
+            "reactants": [
+                {
+                    "species": "nh4",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "nh3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "hypochlorous-ka",
+            "logK": -7.53,
+            "reactants": [
+                {
+                    "species": "hclo",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "h",
+                    "count": 1
+                },
+                {
+                    "species": "clo",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "copper-ammine-formation",
+            "logK": 13.32,
+            "reactants": [
+                {
+                    "species": "cu",
+                    "count": 1
+                },
+                {
+                    "species": "nh3",
+                    "count": 4
+                }
+            ],
+            "products": [
+                {
+                    "species": "cunh34",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "silver-ammine-formation",
+            "logK": 7.24,
+            "reactants": [
+                {
+                    "species": "ag",
+                    "count": 1
+                },
+                {
+                    "species": "nh3",
+                    "count": 2
+                }
+            ],
+            "products": [
+                {
+                    "species": "agnh32",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "zinc-ammine-formation",
+            "logK": 9.46,
+            "reactants": [
+                {
+                    "species": "zn",
+                    "count": 1
+                },
+                {
+                    "species": "nh3",
+                    "count": 4
+                }
+            ],
+            "products": [
+                {
+                    "species": "znnh34",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "aluminate-formation",
+            "logK": 33.5,
+            "reactants": [
+                {
+                    "species": "al",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 4
+                }
+            ],
+            "products": [
+                {
+                    "species": "aloh4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "zincate-formation",
+            "logK": 16.0,
+            "reactants": [
+                {
+                    "species": "zn",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 4
+                }
+            ],
+            "products": [
+                {
+                    "species": "znoh4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "aloh3-dissolution",
+            "logK": -33.0,
+            "reactants": [
+                {
+                    "species": "aloh3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "al",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 3
+                }
+            ]
+        },
+        {
+            "id": "feoh3-dissolution",
+            "logK": -38.6,
+            "reactants": [
+                {
+                    "species": "feoh3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "fe3",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 3
+                }
+            ]
+        },
+        {
+            "id": "feoh2-dissolution",
+            "logK": -16.31,
+            "reactants": [
+                {
+                    "species": "feoh2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "fe2",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "cuoh2-dissolution",
+            "logK": -19.66,
+            "reactants": [
+                {
+                    "species": "cuoh2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "cu",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "znoh2-dissolution",
+            "logK": -16.5,
+            "reactants": [
+                {
+                    "species": "znoh2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "zn",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "mgoh2-dissolution",
+            "logK": -11.25,
+            "reactants": [
+                {
+                    "species": "mgoh2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "mg",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "caoh2-dissolution",
+            "logK": -5.26,
+            "reactants": [
+                {
+                    "species": "caoh2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ca",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "mnoh2-dissolution",
+            "logK": -12.8,
+            "reactants": [
+                {
+                    "species": "mnoh2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "mn",
+                    "count": 1
+                },
+                {
+                    "species": "oh",
+                    "count": 2
+                }
+            ]
+        },
+        {
+            "id": "caco3-dissolution",
+            "logK": -8.48,
+            "reactants": [
+                {
+                    "species": "caco3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ca",
+                    "count": 1
+                },
+                {
+                    "species": "co3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "baco3-dissolution",
+            "logK": -8.29,
+            "reactants": [
+                {
+                    "species": "baco3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ba",
+                    "count": 1
+                },
+                {
+                    "species": "co3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "mgco3-dissolution",
+            "logK": -5.17,
+            "reactants": [
+                {
+                    "species": "mgco3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "mg",
+                    "count": 1
+                },
+                {
+                    "species": "co3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "ag2co3-dissolution",
+            "logK": -11.09,
+            "reactants": [
+                {
+                    "species": "ag2co3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ag",
+                    "count": 2
+                },
+                {
+                    "species": "co3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "caso4-dissolution",
+            "logK": -4.5,
+            "reactants": [
+                {
+                    "species": "caso4s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ca",
+                    "count": 1
+                },
+                {
+                    "species": "so4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "baso4-dissolution",
+            "logK": -9.96,
+            "reactants": [
+                {
+                    "species": "baso4s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ba",
+                    "count": 1
+                },
+                {
+                    "species": "so4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "ag2so4-dissolution",
+            "logK": -4.92,
+            "reactants": [
+                {
+                    "species": "ag2so4s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ag",
+                    "count": 2
+                },
+                {
+                    "species": "so4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "agcl-dissolution",
+            "logK": -9.75,
+            "reactants": [
+                {
+                    "species": "agcl",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ag",
+                    "count": 1
+                },
+                {
+                    "species": "cl",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "agbr-dissolution",
+            "logK": -12.3,
+            "reactants": [
+                {
+                    "species": "agbr",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ag",
+                    "count": 1
+                },
+                {
+                    "species": "br",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "agi-dissolution",
+            "logK": -16.07,
+            "reactants": [
+                {
+                    "species": "agi",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ag",
+                    "count": 1
+                },
+                {
+                    "species": "i",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "caso3-dissolution",
+            "logK": -7.1,
+            "reactants": [
+                {
+                    "species": "caso3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ca",
+                    "count": 1
+                },
+                {
+                    "species": "so3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "baso3-dissolution",
+            "logK": -9.3,
+            "reactants": [
+                {
+                    "species": "baso3s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ba",
+                    "count": 1
+                },
+                {
+                    "species": "so3",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "cus-dissolution",
+            "logK": -35.2,
+            "reactants": [
+                {
+                    "species": "cus",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "cu",
+                    "count": 1
+                },
+                {
+                    "species": "s",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "zns-dissolution",
+            "logK": -24.7,
+            "reactants": [
+                {
+                    "species": "zns",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "zn",
+                    "count": 1
+                },
+                {
+                    "species": "s",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "fes-dissolution",
+            "logK": -18.2,
+            "reactants": [
+                {
+                    "species": "fes",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "fe2",
+                    "count": 1
+                },
+                {
+                    "species": "s",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "ag2s-dissolution",
+            "logK": -50.2,
+            "reactants": [
+                {
+                    "species": "ag2s",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ag",
+                    "count": 2
+                },
+                {
+                    "species": "s",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "mns-dissolution",
+            "logK": -12.6,
+            "reactants": [
+                {
+                    "species": "mns",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "mn",
+                    "count": 1
+                },
+                {
+                    "species": "s",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "ag3po4-dissolution",
+            "logK": -16.05,
+            "reactants": [
+                {
+                    "species": "ag3po4",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ag",
+                    "count": 3
+                },
+                {
+                    "species": "po4",
+                    "count": 1
+                }
+            ]
+        },
+        {
+            "id": "ca3po42-dissolution",
+            "logK": -28.7,
+            "reactants": [
+                {
+                    "species": "ca3po42",
+                    "count": 1
+                }
+            ],
+            "products": [
+                {
+                    "species": "ca",
+                    "count": 3
+                },
+                {
+                    "species": "po4",
+                    "count": 2
+                }
+            ]
+        }
+    ]
+}

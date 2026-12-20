@@ -1,42 +1,42 @@
-﻿using Avalonia;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using HydroLibra.ViewModels;
 using HydroLibra.Views;
 
-namespace HydroLibra;
-
-public partial class App : Application
+namespace HydroLibra
 {
-    public override void Initialize()
+    /// <summary>
+    ///     应用程序定义.
+    /// </summary>
+    public partial class App : Application
     {
-        AvaloniaXamlLoader.Load(this);
+        /// <inheritdoc />
+        public override void Initialize()
+        {
+            AvaloniaXamlLoader.Load(this);
+            MenuBase.OpenedEvent.AddClassHandler<ContextMenu>((menu, _) => ViewAnimations.PlayEntrance(menu, 0, 0.97, 4, 120));
+
 #if DEBUG
-        this.AttachDeveloperTools();
+            this.AttachDeveloperTools();
 #endif
-    }
-
-    public override void OnFrameworkInitializationCompleted()
-    {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-        {
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainViewModel()
-            };
-        }
-        else if (ApplicationLifetime is IActivityApplicationLifetime singleViewFactoryApplicationLifetime)
-        {
-            singleViewFactoryApplicationLifetime.MainViewFactory = () => new MainView { DataContext = new MainViewModel() };
-        }
-        else if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
-        {
-            singleViewPlatform.MainView = new MainView
-            {
-                DataContext = new MainViewModel()
-            };
         }
 
-        base.OnFrameworkInitializationCompleted();
+        /// <inheritdoc />
+        public override void OnFrameworkInitializationCompleted()
+        {
+            if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktopLifetime)
+            {
+                MainWindowViewModel viewModel = new MainWindowViewModel();
+                desktopLifetime.MainWindow = new MainWindow
+                {
+                    DataContext = viewModel
+                };
+            }
+
+            base.OnFrameworkInitializationCompleted();
+        }
     }
 }

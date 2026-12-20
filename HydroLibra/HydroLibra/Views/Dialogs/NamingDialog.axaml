@@ -1,0 +1,25 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="HydroLibra.Views.Dialogs.NamingDialog"
+    Width="380"
+    SizeToContent="Height"
+    CanResize="False"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterOwner"
+    Background="{DynamicResource BgBrush}"
+>
+    <Border x:Name="ContentRoot" Padding="20">
+        <StackPanel Spacing="14">
+            <TextBlock x:Name="HeadingText" FontSize="16" FontWeight="SemiBold" />
+            <StackPanel Spacing="6">
+                <TextBox x:Name="NameBox" KeyDown="OnNameKeyDown" />
+                <TextBlock x:Name="ErrorText" Classes="hint danger" IsVisible="False" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button Classes="secondary" MinWidth="72" Click="OnCancelClick" Content="取消" />
+                <Button Classes="primary" MinWidth="72" Click="OnConfirmClick" Content="确定" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

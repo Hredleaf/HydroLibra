@@ -1,0 +1,15 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    x:Class="HydroLibra.Views.PanelWindow"
+    x:DataType="vm:PanelViewModelBase"
+    Title="{Binding WindowTitle}"
+    Background="{DynamicResource BgBrush}"
+    MinWidth="440"
+    MinHeight="380"
+>
+    <Border x:Name="ContentRoot" Background="{DynamicResource BgBrush}">
+        <ContentControl Content="{Binding}" />
+    </Border>
+</Window>

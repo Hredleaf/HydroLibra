@@ -1,0 +1,22 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="HydroLibra.Views.Dialogs.ConfirmDialog"
+    Width="380"
+    SizeToContent="Height"
+    CanResize="False"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterOwner"
+    Background="{DynamicResource BgBrush}"
+>
+    <Border x:Name="ContentRoot" Padding="20">
+        <StackPanel Spacing="12">
+            <TextBlock x:Name="HeadingText" FontSize="16" FontWeight="SemiBold" />
+            <TextBlock x:Name="MessageText" Classes="muted" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button Classes="secondary" MinWidth="72" Click="OnCancelClick" Content="取消" />
+                <Button x:Name="ConfirmButton" Classes="danger" MinWidth="72" Click="OnConfirmClick" Content="删除" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,70 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    x:Class="HydroLibra.Views.PanelHeaderView"
+    x:DataType="vm:PanelViewModelBase"
+>
+    <Grid ColumnDefinitions="*,Auto" Margin="16,12,12,10" ColumnSpacing="8">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
+            <TextBlock Text="{Binding Title}" Classes="panelTitle" VerticalAlignment="Center" />
+            <TextBlock
+                FontSize="14"
+                FontWeight="SemiBold"
+                Classes="muted"
+                IsVisible="{Binding HasSubtitle}"
+                Text="{Binding Subtitle}"
+                VerticalAlignment="Center"
+                TextTrimming="CharacterEllipsis"
+            />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <Button
+                Classes="secondary small"
+                IsVisible="{Binding IsChartPanel}"
+                Command="{Binding NewImageWindowCommand}"
+                ToolTip.Tip="新建图像窗口"
+                Content="新建图像窗口"
+            />
+            <Button
+                Classes="ghost icon"
+                IsVisible="{Binding CanPopOut}"
+                Command="{Binding PopOutCommand}"
+                ToolTip.Tip="弹出为窗口"
+            >
+                <Path
+                    Width="16"
+                    Height="16"
+                    Data="{StaticResource IconPopOut}"
+                    Stroke="{DynamicResource InkMutedBrush}"
+                    StrokeThickness="1.7"
+                    StrokeLineCap="Round"
+                    StrokeJoin="Round"
+                />
+            </Button>
+            <Button
+                Classes="secondary small"
+                IsVisible="{Binding IsDetached}"
+                IsEnabled="{Binding CanDockToMain}"
+                Command="{Binding DockToMainCommand}"
+                ToolTip.Tip="{Binding DockToMainToolTip}"
+                Content="返回"
+            />
+            <Button
+                Classes="ghost icon"
+                IsVisible="{Binding !IsDetached}"
+                Command="{Binding CloseCommand}"
+                ToolTip.Tip="关闭右侧面板"
+            >
+                <Path
+                    Width="16"
+                    Height="16"
+                    Data="{StaticResource IconClose}"
+                    Stroke="{DynamicResource InkMutedBrush}"
+                    StrokeThickness="1.7"
+                    StrokeLineCap="Round"
+                />
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,439 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    xmlns:views="using:HydroLibra.Views"
+    xmlns:controls="using:HydroLibra.Controls"
+    x:Class="HydroLibra.Views.ChartPanelView"
+    x:DataType="vm:ChartViewModel"
+>
+    <UserControl.Styles>
+        <Style Selector="Border.chipBox">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="8,0,2,0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line2Brush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Margin" Value="0,0,6,6" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.14" Easing="LinearEasing" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.14" Easing="LinearEasing" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.chipClose">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="MinWidth" Value="20" />
+            <Setter Property="MinHeight" Value="20" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.chipClose:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.readoutBox">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Line2Brush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" Easing="LinearEasing" />
+                    <BrushTransition Property="Background" Duration="0:0:0.12" Easing="LinearEasing" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.readoutBox.pinned">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        </Style>
+        <Style Selector="Border.readoutRow">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" Easing="LinearEasing" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" Easing="LinearEasing" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.readoutRow.nearest">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+        </Style>
+        <Style Selector="TextBlock.readoutText">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="TextBlock.readoutText.nearest">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+        </Style>
+        <Style Selector="TextBlock.readoutValue">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+        <Style Selector="TextBlock.readoutValue.nearest">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+        </Style>
+        <Style Selector="TextBlock.pinnedTag">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="RootContent">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="16,0,16,14" Spacing="12">
+                <views:PanelHeaderView />
+
+                <Border Classes="island" Padding="16">
+                    <StackPanel Spacing="8">
+                        <WrapPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,14,4">
+                                <TextBlock Classes="fieldLabel" Text="纵轴" />
+                                <controls:SegmentedHost>
+                                    <StackPanel Orientation="Horizontal" Spacing="2">
+                                        <controls:SegmentButton Classes="segment" IsActive="{Binding IsLinearScale}" Command="{Binding SetLinearScaleCommand}" Content="线性" />
+                                        <controls:SegmentButton Classes="segment" IsActive="{Binding IsLogScale}" Command="{Binding SetLogScaleCommand}" Content="lg c" />
+                                        <controls:SegmentButton Classes="segment" IsActive="{Binding IsNegativeLogScale}" Command="{Binding SetNegativeLogScaleCommand}" Content="−lg c" />
+                                    </StackPanel>
+                                </controls:SegmentedHost>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,14,4">
+                                <TextBlock Classes="fieldLabel" Text="横轴" />
+                                <controls:SegmentedHost>
+                                    <StackPanel Orientation="Horizontal" Spacing="2">
+                                        <controls:SegmentButton Classes="segment" IsActive="{Binding IsXLinear}" Command="{Binding SetXLinearCommand}" Content="线性" />
+                                        <controls:SegmentButton Classes="segment" IsActive="{Binding IsXLog}" Command="{Binding SetXLogCommand}" Content="对数" />
+                                    </StackPanel>
+                                </controls:SegmentedHost>
+                            </StackPanel>
+                        </WrapPanel>
+                        <WrapPanel Orientation="Horizontal">
+                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,12,6">
+                                <TextBlock Classes="fieldLabel" Text="t 下限" />
+                                <TextBox Width="88" Text="{Binding XMinText, Mode=TwoWay}" KeyDown="OnRangeKeyDown" LostFocus="OnRangeLostFocus" />
+                                <TextBlock Classes="fieldLabel" Text="s" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,12,6">
+                                <TextBlock Classes="fieldLabel" Text="t 上限" />
+                                <TextBox Width="88" Text="{Binding XMaxText, Mode=TwoWay}" KeyDown="OnRangeKeyDown" LostFocus="OnRangeLostFocus" />
+                                <TextBlock Classes="fieldLabel" Text="s" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,12,6">
+                                <TextBlock Classes="fieldLabel" Text="c 下限" />
+                                <TextBox Width="96" Text="{Binding YMinText, Mode=TwoWay}" PlaceholderText="自动" KeyDown="OnRangeKeyDown" LostFocus="OnRangeLostFocus" />
+                                <TextBlock Classes="fieldLabel" controls:RichTextHelper.RichText="mol·L⁻¹" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,12,6">
+                                <TextBlock Classes="fieldLabel" Text="c 上限" />
+                                <TextBox Width="96" Text="{Binding YMaxText, Mode=TwoWay}" PlaceholderText="自动" KeyDown="OnRangeKeyDown" LostFocus="OnRangeLostFocus" />
+                                <TextBlock Classes="fieldLabel" controls:RichTextHelper.RichText="mol·L⁻¹" />
+                            </StackPanel>
+                            <Button Classes="secondary small" Click="OnResetViewportClick" Content="自动范围" Margin="0,0,12,6" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="island" Padding="16">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Classes="secondary small" Command="{Binding OpenCurveAddCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Path Width="10" Height="10" Data="{StaticResource IconPlus10}" Stroke="{DynamicResource InkMutedBrush}" StrokeThickness="1.7" StrokeLineCap="Round" Stretch="None" VerticalAlignment="Center" />
+                                    <TextBlock Text="添加曲线" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding Curves}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ChartCurveViewModel">
+                                    <Border Classes="chipBox">
+                                        <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding Brush}" VerticalAlignment="Center" />
+                                            <TextBlock Classes="mono" FontSize="12" FontWeight="SemiBold" controls:RichTextHelper.RichText="{Binding FormulaText}" VerticalAlignment="Center" />
+                                            <Button Classes="chipClose" Command="{Binding RemoveCommand}" ToolTip.Tip="移除曲线">
+                                                <Path Width="10" Height="10" Data="{StaticResource IconClose10}" Stroke="{DynamicResource InkMutedBrush}" StrokeThickness="1.6" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CanvasIsland" Classes="island" Padding="16">
+                    <StackPanel Spacing="8">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="4">
+                            <Button Classes="secondary small" Command="{Binding ResimulateCommand}" Content="重新模拟" />
+                            <Button Classes="secondary small" Command="{Binding CancelSimulationCommand}" IsEnabled="{Binding CanCancelSimulation}" Content="取消" />
+                        </StackPanel>
+                        <Grid x:Name="PlotAreaGrid" ColumnDefinitions="*,8,200" RowDefinitions="*" Height="350">
+                            <views:ChartCanvas
+                                x:Name="Canvas"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Height="350"
+                                MinHeight="320"
+                            />
+                            <Border x:Name="ReadoutPanel" Grid.Row="0" Grid.Column="2" Classes="readoutBox" Classes.pinned="{Binding IsReadoutPinned}" Width="200">
+                                <Grid RowDefinitions="Auto,Auto,*" RowSpacing="4">
+                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+                                        <TextBlock Classes="mono" FontSize="12" FontWeight="SemiBold" Text="{Binding ReadoutTimeText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Grid.Column="1" Classes="pinnedTag" Text="已固定" IsVisible="{Binding IsReadoutPinned}" />
+                                        <Button Grid.Column="2" Classes="chipClose" IsVisible="{Binding IsReadoutPinned}" Command="{Binding UnpinCommand}" ToolTip.Tip="取消固定 (Esc)">
+                                            <Path Width="10" Height="10" Data="{StaticResource IconClose10}" Stroke="{DynamicResource AccentInkBrush}" StrokeThickness="1.6" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Button>
+                                    </Grid>
+                                    <TextBlock Grid.Row="1" Classes="faint mono" FontSize="12" controls:RichTextHelper.RichText="c / mol·L⁻¹" />
+                                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                        <Grid>
+                                            <ItemsControl ItemsSource="{Binding ReadoutRows}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:ChartReadoutRowViewModel">
+                                                        <Border Classes="readoutRow" Classes.nearest="{Binding IsNearest}" Padding="4,2" CornerRadius="4">
+                                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                                                                <Border Width="8" Height="8" CornerRadius="4" Background="{Binding Brush}" VerticalAlignment="Center" />
+                                                                <TextBlock Grid.Column="1" Classes="readoutText" Classes.nearest="{Binding IsNearest}" controls:RichTextHelper.RichText="{Binding FormulaText}" />
+                                                                <TextBlock Grid.Column="2" Classes="readoutValue" Classes.nearest="{Binding IsNearest}" controls:RichTextHelper.RichText="{Binding ValueText}" />
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <TextBlock Text="—" Classes="faint" IsVisible="{Binding !ReadoutVisible}" VerticalAlignment="Top" />
+                                        </Grid>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="island" Padding="16">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBlock Classes="sectionTitle" Text="时间线" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" FontSize="12" Classes="muted" Text="{Binding Timeline.TotalDurationText}" VerticalAlignment="Center" />
+                        </Grid>
+                        <WrapPanel Orientation="Horizontal">
+                            <Button Classes="secondary small" Command="{Binding OpenDoseSegmentCommand}" Margin="0,0,6,6">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Path Width="10" Height="10" Data="{StaticResource IconPlus10}" Stroke="{DynamicResource InkMutedBrush}" StrokeThickness="1.7" StrokeLineCap="Round" Stretch="None" VerticalAlignment="Center" />
+                                    <TextBlock Text="滴加段" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Classes="secondary small" Command="{Binding OpenSolutionSegmentCommand}" Margin="0,0,6,6">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Path Width="10" Height="10" Data="{StaticResource IconPlus10}" Stroke="{DynamicResource InkMutedBrush}" StrokeThickness="1.7" StrokeLineCap="Round" Stretch="None" VerticalAlignment="Center" />
+                                    <TextBlock Text="滴加溶液段" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button Classes="secondary small" Command="{Binding OpenPauseSegmentCommand}" Margin="0,0,6,6">
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <Path Width="10" Height="10" Data="{StaticResource IconPlus10}" Stroke="{DynamicResource InkMutedBrush}" StrokeThickness="1.7" StrokeLineCap="Round" Stretch="None" VerticalAlignment="Center" />
+                                    <TextBlock Text="暂停段" FontSize="12" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </WrapPanel>
+                        <TextBlock FontSize="12" Classes="muted" Text="请添加滴加段" IsVisible="{Binding Timeline.IsEmpty}" />
+                        <ItemsControl x:Name="TimelineItems" ItemsSource="{Binding Timeline.Segments}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ChartSegmentViewModel">
+                                    <Border
+                                        Classes="segmentCard"
+                                        Background="{DynamicResource SurfaceBrush}"
+                                        BorderBrush="{DynamicResource Line2Brush}"
+                                        BorderThickness="1.5"
+                                        CornerRadius="10"
+                                        Padding="8,7"
+                                        Margin="0,0,0,6"
+                                    >
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                            <Button Grid.Column="0" Classes="ghost icon segmentDragHandle" ToolTip.Tip="拖动换位" VerticalAlignment="Center">
+                                                <Path Width="14" Height="14" Data="{StaticResource IconGrip}" Stroke="{DynamicResource InkMutedBrush}" StrokeThickness="1.7" StrokeLineCap="Round" />
+                                            </Button>
+                                            <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                                <StackPanel Orientation="Horizontal" Spacing="4" IsVisible="{Binding IsDose}">
+                                                    <TextBlock FontSize="12.5" FontWeight="SemiBold" Text="滴加物质:" />
+                                                    <TextBlock Classes="mono" FontSize="12.5" FontWeight="SemiBold" controls:RichTextHelper.RichText="{Binding DoseContentText}" />
+                                                </StackPanel>
+                                                <TextBlock FontSize="12.5" FontWeight="SemiBold" Text="暂停" IsVisible="{Binding IsPause}" />
+                                                <TextBlock FontSize="12" Classes="muted" controls:RichTextHelper.RichText="{Binding SummaryText}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <Button Grid.Column="2" Classes="chipClose" Command="{Binding RemoveCommand}" ToolTip.Tip="删除此段" VerticalAlignment="Center">
+                                                <Path Width="10" Height="10" Data="{StaticResource IconClose10}" Stroke="{DynamicResource InkMutedBrush}" StrokeThickness="1.6" StrokeLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid x:Name="CurveAddBackdrop" Background="#3310232D" IsVisible="{Binding IsCurveAddOpen}" PointerPressed="OnCurveAddBackdropPressed">
+            <Border
+                x:Name="CurveAddPanel"
+                Width="260"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,110,0,0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource Line2Brush}"
+                BorderThickness="2"
+                CornerRadius="12"
+                Padding="12"
+            >
+                <StackPanel Spacing="8">
+                    <TextBox Text="{Binding SpeciesSearchText, Mode=TwoWay}" PlaceholderText="搜索粒子" />
+                    <ScrollViewer MaxHeight="280" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl ItemsSource="{Binding FilteredSpeciesChoices}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ChartSpeciesChoiceViewModel">
+                                    <Button Classes="ghost" Command="{Binding AddCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="6,4" MinHeight="30">
+                                        <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="6">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding ColorBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Classes="mono" FontSize="12" FontWeight="SemiBold" controls:RichTextHelper.RichText="{Binding FormulaText}" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2" FontSize="12" Classes="muted" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                            <Border Grid.Column="3" Classes="tag" Classes.solid="{Binding IsSolid}">
+                                                <TextBlock Classes="tagInk" Text="{Binding PhaseTag}" />
+                                            </Border>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="SegmentEditorBackdrop" Background="#3310232D" IsVisible="{Binding SegmentEditor.IsOpen}" PointerPressed="OnSegmentEditorBackdropPressed">
+            <Border
+                x:Name="SegmentEditorPanel"
+                Width="380"
+                DataContext="{Binding SegmentEditor}"
+                x:DataType="vm:SegmentEditorViewModel"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,90,0,0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource Line2Brush}"
+                BorderThickness="2"
+                CornerRadius="12"
+                Padding="14"
+            >
+                <StackPanel Spacing="10">
+                    <TextBlock Classes="sectionTitle" Text="{Binding EditorTitle}" />
+                    <StackPanel Spacing="8" IsVisible="{Binding IsDoseMode}">
+                        <Grid ColumnDefinitions="54,*" ColumnSpacing="8">
+                            <TextBlock Classes="fieldLabel" Text="阳离子" />
+                            <ComboBox Grid.Column="1" Width="200" HorizontalAlignment="Left" ItemsSource="{Binding Cations}" SelectedItem="{Binding SelectedCation, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:IonOptionViewModel">
+                                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding ColorBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Classes="mono" FontSize="12.5" controls:RichTextHelper.RichText="{Binding DisplayText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+                        <Grid ColumnDefinitions="54,*" ColumnSpacing="8">
+                            <TextBlock Classes="fieldLabel" Text="阴离子" />
+                            <ComboBox Grid.Column="1" Width="200" HorizontalAlignment="Left" ItemsSource="{Binding Anions}" SelectedItem="{Binding SelectedAnion, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:IonOptionViewModel">
+                                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding ColorBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Classes="mono" FontSize="12.5" controls:RichTextHelper.RichText="{Binding DisplayText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+                        <Border Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource Line2Brush}" BorderThickness="2" CornerRadius="10" Padding="10">
+                            <StackPanel Spacing="5">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="mono" FontSize="18" FontWeight="SemiBold" controls:RichTextHelper.RichText="{Binding PairFormulaText}" />
+                                    <Border Classes="tag" Classes.acid="{Binding IsAcidTag}" Classes.base="{Binding IsBaseTag}">
+                                        <TextBlock Classes="tagInk" Text="{Binding PairKindText}" />
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <Border Width="10" Height="10" CornerRadius="5" Background="{Binding SelectedCation.ColorBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Classes="mono" FontSize="12" controls:RichTextHelper.RichText="{Binding SelectedCation.FormulaText}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <Border Width="10" Height="10" CornerRadius="5" Background="{Binding SelectedAnion.ColorBrush}" VerticalAlignment="Center" />
+                                        <TextBlock Classes="mono" FontSize="12" controls:RichTextHelper.RichText="{Binding SelectedAnion.FormulaText}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Grid ColumnDefinitions="54,96,110" ColumnSpacing="8" IsVisible="{Binding IsDoseMode}">
+                            <TextBlock Classes="fieldLabel" Text="速率" />
+                            <TextBox Grid.Column="1" Width="96" HorizontalAlignment="Left" Text="{Binding RateText, Mode=TwoWay}" />
+                            <ComboBox Grid.Column="2" Width="110" HorizontalAlignment="Left" ItemsSource="{Binding RateUnitOptions}" SelectedItem="{Binding SelectedRateUnit, Mode=TwoWay}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="54,96,110" ColumnSpacing="8" IsVisible="{Binding IsSolutionMode}">
+                            <TextBlock Classes="fieldLabel" Text="浓度" />
+                            <TextBox Grid.Column="1" Width="96" HorizontalAlignment="Left" Text="{Binding ConcentrationText, Mode=TwoWay}" />
+                            <ComboBox Grid.Column="2" Width="110" HorizontalAlignment="Left" ItemsSource="{Binding ConcentrationUnitOptions}" SelectedItem="{Binding SelectedConcentrationUnit, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                    <Grid ColumnDefinitions="54,96,*" ColumnSpacing="8">
+                        <TextBlock Classes="fieldLabel" Text="时长" />
+                        <TextBox Grid.Column="1" Width="96" HorizontalAlignment="Left" Text="{Binding DurationText, Mode=TwoWay}" />
+                        <TextBlock Grid.Column="2" Classes="fieldLabel" Text="s" />
+                    </Grid>
+                    <TextBlock Classes="danger" FontSize="12" Text="{Binding ErrorText}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                        <Button Classes="secondary small" Command="{Binding CancelCommand}" Content="取消" />
+                        <Button Classes="primary small" Command="{Binding ConfirmCommand}" Content="确定" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,7 +1,4 @@
 <Solution>
-  <Project Path="HydroLibra/HydroLibra.Android/HydroLibra.Android.csproj" />
-  <Project Path="HydroLibra/HydroLibra.Browser/HydroLibra.Browser.csproj" />
   <Project Path="HydroLibra/HydroLibra.Desktop/HydroLibra.Desktop.csproj" />
-  <Project Path="HydroLibra/HydroLibra.iOS/HydroLibra.iOS.csproj" />
   <Project Path="HydroLibra/HydroLibra/HydroLibra.csproj" />
 </Solution>

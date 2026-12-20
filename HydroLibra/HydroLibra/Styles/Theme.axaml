@@ -1,0 +1,52 @@
+<ResourceDictionary
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+    <SolidColorBrush x:Key="BgBrush" Color="#E7F4FF" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Surface2Brush" Color="#E4F2FF" />
+    <SolidColorBrush x:Key="Surface3Brush" Color="#C8E7FF" />
+    <SolidColorBrush x:Key="LineBrush" Color="#C0DDF1" />
+    <SolidColorBrush x:Key="Line2Brush" Color="#8AC0E8" />
+    <SolidColorBrush x:Key="Line3Brush" Color="#5699CC" />
+    <SolidColorBrush x:Key="InkBrush" Color="#203049" />
+    <SolidColorBrush x:Key="InkMutedBrush" Color="#4B6685" />
+    <SolidColorBrush x:Key="InkFaintBrush" Color="#7A94AE" />
+    <SolidColorBrush x:Key="DisabledBgBrush" Color="#EEF5FB" />
+    <SolidColorBrush x:Key="DisabledInkBrush" Color="#A0B3C6" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#58C9FF" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#FFD166" />
+    <SolidColorBrush x:Key="AccentActiveBrush" Color="#FFB347" />
+    <SolidColorBrush x:Key="AccentLineBrush" Color="#3399E0" />
+    <SolidColorBrush x:Key="AccentInkBrush" Color="#1B5E8E" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#BDEBFF" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#12283D" />
+    <SolidColorBrush x:Key="FocusRingBrush" Color="#66FFB84D" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#FF6B6B" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#FFE5E2" />
+    <SolidColorBrush x:Key="DangerLineBrush" Color="#FFB4AE" />
+    <SolidColorBrush x:Key="HoverBgBrush" Color="#FFF1BE" />
+    <SolidColorBrush x:Key="HoverBorderBrush" Color="#FFB84D" />
+    <SolidColorBrush x:Key="MintBrush" Color="#DFF9EC" />
+    <SolidColorBrush x:Key="MintLineBrush" Color="#72D8B2" />
+    <SolidColorBrush x:Key="CreamBrush" Color="#FFF4D2" />
+
+    <SolidColorBrush x:Key="C50Brush" Color="#F3FBFF" />
+    <SolidColorBrush x:Key="C100Brush" Color="#DCF4FF" />
+    <SolidColorBrush x:Key="C200Brush" Color="#BCEBFF" />
+    <SolidColorBrush x:Key="C300Brush" Color="#8FDEFF" />
+    <SolidColorBrush x:Key="C400Brush" Color="#5CCBFF" />
+    <SolidColorBrush x:Key="C500Brush" Color="#2FB9F5" />
+    <SolidColorBrush x:Key="C600Brush" Color="#1E98DA" />
+    <SolidColorBrush x:Key="C700Brush" Color="#1677B3" />
+    <SolidColorBrush x:Key="C800Brush" Color="#125D8E" />
+    <SolidColorBrush x:Key="C900Brush" Color="#0D456B" />
+    <SolidColorBrush x:Key="C950Brush" Color="#082D49" />
+
+    <SolidColorBrush x:Key="ChartGridBrush" Color="#D6ECF8" />
+    <SolidColorBrush x:Key="ChartAxisBrush" Color="#8AC0E8" />
+    <SolidColorBrush x:Key="ChartTickBrush" Color="#7A94AE" />
+
+    <FontFamily x:Key="UiFontFamily">Microsoft YaHei UI, Segoe UI Variable, Segoe UI, Inter</FontFamily>
+    <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Courier New</FontFamily>
+</ResourceDictionary>

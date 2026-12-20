@@ -1,0 +1,131 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    xmlns:views="using:HydroLibra.Views"
+    x:Class="HydroLibra.Views.ConcentrationPanelView"
+    x:DataType="vm:ConcentrationPanelViewModel"
+>
+    <UserControl.Styles>
+        <Style Selector="Border.tableRow">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="0,1,0,0" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.14" Easing="LinearEasing" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border.tableRow:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+        </Style>
+        <Style Selector="Border.tableRow.precipitate">
+            <Setter Property="Background" Value="{DynamicResource C50Brush}" />
+        </Style>
+        <Style Selector="Border.tableRow.precipitate:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+        </Style>
+        <Style Selector="Border.tableHeader">
+            <Setter Property="Background" Value="{DynamicResource Surface2Brush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Height" Value="32" />
+        </Style>
+        <Style Selector="TextBlock.headerName">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Foreground" Duration="0:0:0.14" Easing="LinearEasing" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="TextBlock.headerName.sorted">
+            <Setter Property="Foreground" Value="{DynamicResource AccentInkBrush}" />
+        </Style>
+        <Style Selector="TextBlock.cellText">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="TextBlock.cellValue">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="RootContent" RowDefinitions="Auto,*">
+        <views:PanelHeaderView x:Name="HeaderView" />
+        <StackPanel Grid.Row="1" Margin="16,0,16,16" Spacing="12">
+            <Border x:Name="InfoIsland" Classes="island" Padding="16,12">
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sectionTitle" Text="溶液信息" />
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16" RowDefinitions="Auto,Auto" RowSpacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock FontSize="12.5" FontWeight="SemiBold" Classes="muted" Text="溶液" />
+                            <TextBlock FontSize="12.5" Text="{Binding SolutionNameText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                            <TextBlock FontSize="12.5" FontWeight="SemiBold" Classes="muted" Text="体积" />
+                            <TextBlock Classes="mono" FontSize="12.5" Text="{Binding VolumeText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                            <TextBlock FontSize="12.5" FontWeight="SemiBold" Classes="muted" Text="pH" />
+                            <TextBlock Classes="mono" FontSize="12.5" FontWeight="SemiBold" Text="{Binding PhText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="6">
+                            <TextBlock FontSize="12.5" FontWeight="SemiBold" Classes="muted" Text="粒子" />
+                            <TextBlock FontSize="12.5" Text="{Binding ParticleSummaryText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border
+                x:Name="TableIsland"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="12"
+                ClipToBounds="True"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Stretch"
+            >
+                <StackPanel Spacing="8">
+                    <Grid x:Name="TableHeaderRow" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBlock Classes="sectionTitle" Text="粒子浓度" VerticalAlignment="Center" />
+                        <TextBox
+                            Grid.Column="1"
+                            Width="160"
+                            Text="{Binding SearchText, Mode=TwoWay}"
+                            PlaceholderText="搜索粒子"
+                            FontSize="12"
+                        />
+                    </Grid>
+                    <ScrollViewer
+                        x:Name="TableScroll"
+                        Padding="0"
+                        HorizontalContentAlignment="Left"
+                        VerticalContentAlignment="Top"
+                        HorizontalScrollBarVisibility="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                    >
+                        <Grid x:Name="TableSurface">
+                            <StackPanel x:Name="TableContainer" Margin="0" />
+                            <Canvas x:Name="ColumnDragCanvas" IsHitTestVisible="False" />
+                        </Grid>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

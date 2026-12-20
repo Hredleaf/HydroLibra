@@ -1,0 +1,26 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="HydroLibra.Views.Dialogs.NoticeDialog"
+    Width="360"
+    SizeToContent="Height"
+    CanResize="False"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterOwner"
+    Background="{DynamicResource BgBrush}"
+>
+    <Border x:Name="ContentRoot" Padding="20">
+        <StackPanel Spacing="12">
+            <TextBlock x:Name="HeadingText" Classes="panelTitle" FontSize="17" />
+            <TextBlock x:Name="MessageText" FontSize="13" TextWrapping="Wrap" />
+            <Button
+                x:Name="OkButton"
+                Classes="primary"
+                HorizontalAlignment="Right"
+                MinWidth="84"
+                Click="OnOkClick"
+                Content="知道了"
+            />
+        </StackPanel>
+    </Border>
+</Window>

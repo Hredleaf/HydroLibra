@@ -1,0 +1,265 @@
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    xmlns:models="using:HydroLibra.Models"
+    xmlns:views="using:HydroLibra.Views"
+    xmlns:controls="using:HydroLibra.Controls"
+    x:Class="HydroLibra.Views.OperationPanelView"
+    x:DataType="vm:OperationPanelViewModel"
+>
+    <UserControl.Styles>
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.constLabel">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkMutedBrush}" />
+        </Style>
+        <Style Selector="TextBlock.constValue">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFontFamily}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="RootContent" RowDefinitions="Auto,*">
+        <views:PanelHeaderView />
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="16,0,16,14" Spacing="12">
+                <Border Classes="island">
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="sectionTitle" Text="离子配对" />
+                        <Grid ColumnDefinitions="52,200" ColumnSpacing="8">
+                            <TextBlock Classes="fieldLabel" Text="阳离子" />
+                            <ComboBox
+                                Grid.Column="1"
+                                Width="200"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding Cations}"
+                                SelectedItem="{Binding SelectedCation, Mode=TwoWay}"
+                                MaxDropDownHeight="260"
+                            >
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:IonOptionViewModel">
+                                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding ColorBrush}" VerticalAlignment="Center" />
+                                            <TextBlock
+                                                Classes="mono"
+                                                controls:RichTextHelper.RichText="{Binding DisplayText}"
+                                                FontSize="12.5"
+                                                TextTrimming="CharacterEllipsis"
+                                                VerticalAlignment="Center"
+                                                ToolTip.Tip="{Binding ToolTipText}"
+                                            />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+                        <Grid ColumnDefinitions="52,200" ColumnSpacing="8">
+                            <TextBlock Classes="fieldLabel" Text="阴离子" />
+                            <ComboBox
+                                Grid.Column="1"
+                                Width="200"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding Anions}"
+                                SelectedItem="{Binding SelectedAnion, Mode=TwoWay}"
+                                MaxDropDownHeight="260"
+                            >
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:IonOptionViewModel">
+                                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding ColorBrush}" VerticalAlignment="Center" />
+                                            <TextBlock
+                                                Classes="mono"
+                                                controls:RichTextHelper.RichText="{Binding DisplayText}"
+                                                FontSize="12.5"
+                                                TextTrimming="CharacterEllipsis"
+                                                VerticalAlignment="Center"
+                                                ToolTip.Tip="{Binding ToolTipText}"
+                                            />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </Grid>
+
+                        <Border
+                            Background="{DynamicResource SurfaceBrush}"
+                            BorderBrush="{DynamicResource Line2Brush}"
+                            BorderThickness="2"
+                            CornerRadius="10"
+                            Padding="12"
+                        >
+                            <StackPanel Spacing="7">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <TextBlock
+                                            Classes="mono"
+                                            FontSize="18"
+                                            FontWeight="SemiBold"
+                                            controls:RichTextHelper.RichText="{Binding PairFormulaText}"
+                                            VerticalAlignment="Center"
+                                        />
+                                        <Border
+                                            Grid.Column="1"
+                                            Classes="tag"
+                                            Classes.acid="{Binding IsAcidTag}"
+                                            Classes.base="{Binding IsBaseTag}"
+                                            VerticalAlignment="Center"
+                                        >
+                                            <TextBlock Classes="tagInk" Text="{Binding PairKindText}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding SelectedCation.ColorBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Classes="mono" FontSize="12" controls:RichTextHelper.RichText="{Binding SelectedCation.FormulaText}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <Border Width="10" Height="10" CornerRadius="5" Background="{Binding SelectedAnion.ColorBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Classes="mono" FontSize="12" controls:RichTextHelper.RichText="{Binding SelectedAnion.FormulaText}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <TextBlock Classes="fieldLabel" Text="摩尔质量" />
+                                    <TextBlock Grid.Column="1" Classes="mono" FontSize="12" Text="{Binding PairMolarMassText}" VerticalAlignment="Center" />
+                                </Grid>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="fieldLabel" Text="相关常数" />
+                                    <ScrollViewer
+                                        MaxHeight="132"
+                                        VerticalScrollBarVisibility="Auto"
+                                        HorizontalScrollBarVisibility="Disabled"
+                                        IsVisible="{Binding HasConstants}"
+                                    >
+                                        <ItemsControl ItemsSource="{Binding Constants}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="models:SubstanceConstantInfo">
+                                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Margin="0,2">
+                                                        <TextBlock Classes="constLabel" controls:RichTextHelper.RichText="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Grid.Column="1" Classes="constValue" controls:RichTextHelper.RichText="{Binding ValueText}" />
+                                                        <TextBlock Grid.Column="2" Classes="hint" controls:RichTextHelper.RichText="{Binding UnitText}" VerticalAlignment="Center" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                    <TextBlock Classes="faint" FontSize="12" Text="—" IsVisible="{Binding !HasConstants}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="island">
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="sectionTitle" Text="计量与执行" />
+                        <controls:SegmentedHost>
+                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                <controls:SegmentButton
+                                    Classes="segment"
+                                    IsActive="{Binding IsAmountMode}"
+                                    Command="{Binding SetAmountModeCommand}"
+                                    Content="物质的量"
+                                />
+                                <controls:SegmentButton
+                                    Classes="segment"
+                                    IsActive="{Binding IsSolutionMode}"
+                                    Command="{Binding SetSolutionModeCommand}"
+                                    Content="溶液"
+                                />
+                            </StackPanel>
+                        </controls:SegmentedHost>
+
+                        <Grid ColumnDefinitions="64,96,96" ColumnSpacing="8" IsVisible="{Binding IsAmountMode}">
+                            <TextBlock Classes="fieldLabel" Text="用量" />
+                            <TextBox Grid.Column="1" Width="96" Text="{Binding AmountValueText, Mode=TwoWay}" HorizontalAlignment="Left" />
+                            <ComboBox
+                                Grid.Column="2"
+                                Width="96"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding AmountUnitOptions}"
+                                SelectedItem="{Binding SelectedAmountUnit, Mode=TwoWay}"
+                                FontSize="12"
+                            />
+                        </Grid>
+
+                        <StackPanel Spacing="8" IsVisible="{Binding IsSolutionMode}">
+                            <Grid ColumnDefinitions="64,96,96" ColumnSpacing="8">
+                                <TextBlock Classes="fieldLabel" Text="体积" />
+                                <TextBox Grid.Column="1" Width="96" Text="{Binding SolutionVolumeText, Mode=TwoWay}" HorizontalAlignment="Left" />
+                                <ComboBox
+                                    Grid.Column="2"
+                                    Width="96"
+                                    HorizontalAlignment="Left"
+                                    ItemsSource="{Binding SolutionVolumeUnitOptions}"
+                                    SelectedItem="{Binding SelectedSolutionVolumeUnit, Mode=TwoWay}"
+                                    FontSize="12"
+                                />
+                            </Grid>
+                            <Grid ColumnDefinitions="64,96,96" ColumnSpacing="8">
+                                <TextBlock Classes="fieldLabel" Text="浓度" />
+                                <TextBox Grid.Column="1" Width="96" Text="{Binding ConcentrationText, Mode=TwoWay}" HorizontalAlignment="Left" />
+                                <ComboBox
+                                    Grid.Column="2"
+                                    Width="96"
+                                    HorizontalAlignment="Left"
+                                    ItemsSource="{Binding ConcentrationUnitOptions}"
+                                    SelectedItem="{Binding SelectedConcentrationUnit, Mode=TwoWay}"
+                                    FontSize="12"
+                                />
+                            </Grid>
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="64,96,96" ColumnSpacing="8">
+                            <TextBlock Classes="fieldLabel" Text="长按速率" />
+                            <TextBox
+                                Grid.Column="1"
+                                Width="96"
+                                HorizontalAlignment="Left"
+                                Text="{Binding HoldRateText, Mode=TwoWay}"
+                                ToolTip.Tip="按住操作时的连续速率"
+                            />
+                            <ComboBox
+                                Grid.Column="2"
+                                Width="96"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding HoldRateUnitOptions}"
+                                SelectedItem="{Binding SelectedHoldRateUnit, Mode=TwoWay}"
+                                FontSize="12"
+                            />
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource LineBrush}" Margin="0,2" />
+
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                            <Button Classes="action" Command="{Binding DoseOnceCommand}" Content="滴加" />
+                            <Button Grid.Column="1" Classes="action" Command="{Binding RemoveOnceCommand}" Content="移除" />
+                            <Button
+                                x:Name="HoldDoseButton"
+                                Grid.Column="2"
+                                Classes="action"
+                                Classes.holding-dose="{Binding IsHoldingDose}"
+                                Content="按住滴加"
+                            />
+                            <Button
+                                x:Name="HoldRemoveButton"
+                                Grid.Column="3"
+                                Classes="action"
+                                Classes.holding-remove="{Binding IsHoldingRemove}"
+                                Content="按住移除"
+                            />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

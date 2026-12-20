@@ -1,12 +1,48 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:HydroLibra.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:views="using:HydroLibra.Views"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="HydroLibra.Views.MainWindow"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="HydroLibra">
-        <views:MainView />
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:HydroLibra.ViewModels"
+    xmlns:views="using:HydroLibra.Views"
+    x:Class="HydroLibra.Views.MainWindow"
+    x:DataType="vm:MainWindowViewModel"
+    Title="{Binding WindowTitle}"
+    Width="400"
+    Height="780"
+    MinWidth="340"
+    MinHeight="620"
+    WindowStartupLocation="CenterScreen"
+    Background="{DynamicResource BgBrush}"
+>
+    <Grid
+        x:Name="RootGrid"
+        ColumnDefinitions="*,0,0"
+    >
+        <views:MainPanelView Grid.Column="0" />
+        <Border
+            x:Name="Splitter"
+            Grid.Column="1"
+            Background="Transparent"
+            Cursor="SizeWestEast"
+            IsVisible="False"
+            PointerCaptureLost="OnSplitterPointerCaptureLost"
+            PointerEntered="OnSplitterPointerEntered"
+            PointerExited="OnSplitterPointerExited"
+            PointerMoved="OnSplitterPointerMoved"
+            PointerPressed="OnSplitterPointerPressed"
+            PointerReleased="OnSplitterPointerReleased"
+        >
+            <Border
+                x:Name="SplitterLine"
+                Width="2"
+                HorizontalAlignment="Center"
+                Background="{DynamicResource LineBrush}"
+            />
+        </Border>
+        <views:PanelHostView
+            x:Name="HostView"
+            Grid.Column="2"
+            DataContext="{Binding PanelHost}"
+            IsVisible="False"
+        />
+    </Grid>
 </Window>
